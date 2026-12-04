@@ -6,7 +6,7 @@ import tailwindcss from '@tailwindcss/vite';
 // https://astro.build/config
 export default defineConfig({
   // Keep in sync with SITE_URL in src/config/site.ts.
-  site: 'https://rawafid.app',
+  site: 'https://rawafid-tech.vercel.app',
 
   vite: {
     plugins: [tailwindcss()]
