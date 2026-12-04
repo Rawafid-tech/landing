@@ -9,7 +9,7 @@ import RevealScript from "../components/RevealScript.astro";
 import "../styles/global.css";
 import {
   getAlternateLocale,
-  getLocalePath,
+  getPagePath,
   getTranslations,
   localeConfig,
   type Locale,
@@ -23,17 +23,19 @@ interface Props {
   description?: string;
   /** Set for pages that should not be indexed (e.g. 404). */
   noindex?: boolean;
+  /** Page slug for canonical and language links, e.g. "privacy"; empty for the home page. */
+  page?: string;
 }
 
-const { locale = "ar", title, description, noindex = false } = Astro.props;
+const { locale = "ar", title, description, noindex = false, page = "" } = Astro.props;
 
 const t = getTranslations(locale);
 const { dir, htmlLang } = localeConfig[locale];
 const alternateLocale = getAlternateLocale(locale);
 const siteUrl = Astro.site ?? SITE_URL;
-const canonicalUrl = new URL(getLocalePath(locale), siteUrl).href;
-const alternateUrl = new URL(getLocalePath(alternateLocale), siteUrl).href;
-const defaultUrl = new URL(getLocalePath("ar"), siteUrl).href;
+const canonicalUrl = new URL(getPagePath(locale, page), siteUrl).href;
+const alternateUrl = new URL(getPagePath(alternateLocale, page), siteUrl).href;
+const defaultUrl = new URL(getPagePath("ar", page), siteUrl).href;
 const ogImageUrl = new URL("/og-image.png", siteUrl).href;
 const pageTitle = title ?? t.meta.title;
 const pageDescription = description ?? t.meta.description;

@@ -1,13 +1,16 @@
 ---
 import Logo from "./Logo.astro";
-import { getLocalePath, getTranslations, type Locale } from "../i18n";
+import { getLocalePath, getPagePath, getTranslations, type Locale } from "../i18n";
 import { CONTACT, LEGAL_LINKS, SITE_URL, SOCIAL_LINKS, WHATSAPP_DIGITS, WHATSAPP_URL } from "../config/site";
 
 interface Props {
   locale?: Locale;
+  /** Page slug when not on the home page; section links then point back to the home page. */
+  page?: string;
 }
 
 const locale = Astro.props.locale ?? "ar";
+const sectionBase = Astro.props.page ? getLocalePath(locale) : "";
 const t = getTranslations(locale);
 const { footerSection: f, meta } = t;
 const homeHref = getLocalePath(locale);
@@ -15,11 +18,11 @@ const siteUrl = Astro.site ?? SITE_URL;
 const copyrightText = f.legal.copyright.replace("{year}", String(new Date().getFullYear()));
 
 const productLinks = [
-  { href: "#features", label: t.nav.links.features },
-  { href: "#how-it-works", label: t.nav.links.howItWorks },
-  { href: "#integrations", label: t.nav.links.integrations },
-  { href: "#pricing", label: t.nav.links.pricing },
-  { href: "#faq", label: t.nav.links.faq },
+  { href: `${sectionBase}#features`, label: t.nav.links.features },
+  { href: `${sectionBase}#how-it-works`, label: t.nav.links.howItWorks },
+  { href: `${sectionBase}#integrations`, label: t.nav.links.integrations },
+  { href: `${sectionBase}#pricing`, label: t.nav.links.pricing },
+  { href: `${sectionBase}#faq`, label: t.nav.links.faq },
 ];
 
 // Only real, configured profiles and pages are rendered (see src/config/site.ts).
@@ -27,7 +30,7 @@ const socialLinks = (Object.entries(SOCIAL_LINKS) as [keyof typeof f.social.labe
   ([, href]) => Boolean(href),
 );
 const legalLinks = [
-  { href: LEGAL_LINKS.privacy, label: f.legal.privacy },
+  { href: getPagePath(locale, "privacy"), label: f.legal.privacy },
   { href: LEGAL_LINKS.terms, label: f.legal.terms },
 ].filter((link) => Boolean(link.href));
 

@@ -1,4 +1,4 @@
-import { defaultLocale, getAlternateLocale, getLocalePath, localeConfig, locales } from "./config";
+import { defaultLocale, getAlternateLocale, getLocalePath, getPagePath, localeConfig, locales } from "./config";
 import ar from "./translations/ar";
 import en from "./translations/en";
 import type { Locale, Translations } from "./types";
@@ -19,6 +19,7 @@ export {
   en,
   getAlternateLocale,
   getLocalePath,
+  getPagePath,
   localeConfig,
   locales,
   type Locale,

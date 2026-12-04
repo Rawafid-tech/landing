@@ -19,14 +19,16 @@ export const CONTACT = {
   whatsapp: "+201206001955",
   /** Calendly or similar booking link for demos. */
   demoUrl: "",
+  /** Where people send questions and requests about their personal data (privacy policy). */
+  privacyEmail: "rawafid.ere@gmail.com",
 } as const;
 
 export const SOCIAL_LINKS: Partial<Record<"linkedin" | "facebook" | "x" | "instagram", string>> = {
   // linkedin: "https://www.linkedin.com/company/…",
 };
 
+/** The privacy policy is a page of this site (/privacy/, /en/privacy/), so only terms is configurable. */
 export const LEGAL_LINKS = {
-  privacy: "",
   terms: "",
 } as const;
 

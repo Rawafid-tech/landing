@@ -1,0 +1,19 @@
+---
+import Footer from "../components/Footer.astro";
+import Navbar from "../components/Navbar.astro";
+import PrivacyPolicy from "../components/PrivacyPolicy.astro";
+import { getPrivacyPolicy } from "../data/privacy-policy";
+import Layout from "../layouts/Layout.astro";
+
+const policy = getPrivacyPolicy("ar");
+---
+
+<Layout locale="ar" page="privacy" title={`${policy.title} — روافد`} description={policy.description}>
+  <Navbar locale="ar" page="privacy" />
+
+  <main id="main-content" tabindex="-1">
+    <PrivacyPolicy locale="ar" />
+  </main>
+
+  <Footer locale="ar" page="privacy" />
+</Layout>

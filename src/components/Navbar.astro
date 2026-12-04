@@ -7,17 +7,21 @@ import { LOGIN_URL, SIGNUP_URL } from "../config/site";
 
 interface Props {
   locale?: Locale;
+  /** Page slug when not on the home page; section links then point back to the home page. */
+  page?: string;
 }
 
 const locale = Astro.props.locale ?? "ar";
+const page = Astro.props.page ?? "";
 const t = getTranslations(locale);
+const sectionBase = page ? getLocalePath(locale) : "";
 
 const navLinks = [
-  { href: "#features", label: t.nav.links.features },
-  { href: "#how-it-works", label: t.nav.links.howItWorks },
-  { href: "#integrations", label: t.nav.links.integrations },
-  { href: "#pricing", label: t.nav.links.pricing },
-  { href: "#faq", label: t.nav.links.faq },
+  { href: `${sectionBase}#features`, label: t.nav.links.features },
+  { href: `${sectionBase}#how-it-works`, label: t.nav.links.howItWorks },
+  { href: `${sectionBase}#integrations`, label: t.nav.links.integrations },
+  { href: `${sectionBase}#pricing`, label: t.nav.links.pricing },
+  { href: `${sectionBase}#faq`, label: t.nav.links.faq },
 ];
 
 const homeHref = getLocalePath(locale);
@@ -49,7 +53,7 @@ const homeHref = getLocalePath(locale);
 
         <div class="navbar__actions">
           <div class="navbar__controls">
-            <LanguageSwitcher locale={locale} />
+            <LanguageSwitcher locale={locale} page={page} />
             <ThemeToggle label={t.theme.toggleLabel} />
           </div>
 
@@ -102,7 +106,7 @@ const homeHref = getLocalePath(locale);
       </div>
 
       <div class="navbar__mobile-toolbar">
-        <LanguageSwitcher locale={locale} variant="full" />
+        <LanguageSwitcher locale={locale} variant="full" page={page} />
         <ThemeToggle label={t.theme.toggleLabel} />
       </div>
 

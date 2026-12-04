@@ -1,0 +1,242 @@
+---
+import { CONTACT } from "../config/site";
+import { getPrivacyPolicy } from "../data/privacy-policy";
+import type { Locale } from "../i18n";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const policy = getPrivacyPolicy(locale);
+const updatedText = new Intl.DateTimeFormat(locale === "ar" ? "ar-EG-u-nu-latn" : "en-GB", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+  timeZone: "UTC",
+}).format(new Date(`${policy.updated}T00:00:00Z`));
+
+/** Splits text around `{email}` so the address renders as a link. */
+const withEmail = (text: string) => text.split("{email}");
+---
+
+<article class="policy container" aria-labelledby="policy-title">
+  <header class="policy__header">
+    <h1 id="policy-title" class="policy__title">{policy.title}</h1>
+    <p class="policy__updated">
+      {policy.updatedLabel}: <time datetime={policy.updated}>{updatedText}</time>
+    </p>
+    {policy.intro.map((text) => <p class="policy__intro">{text}</p>)}
+  </header>
+
+  <div class="policy__layout">
+    <nav class="policy__toc" aria-labelledby="policy-toc-title">
+      <h2 id="policy-toc-title" class="policy__toc-title">{policy.tocTitle}</h2>
+      <ol class="policy__toc-list">
+        {
+          policy.sections.map((section) => (
+            <li>
+              <a href={`#${section.id}`} class="policy__toc-link">
+                {section.title}
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+    </nav>
+
+    <div class="policy__body">
+      {
+        policy.sections.map((section) => (
+          <section id={section.id} class="policy__section" aria-labelledby={`${section.id}-title`}>
+            <h2 id={`${section.id}-title`} class="policy__section-title">
+              {section.title}
+            </h2>
+            {section.blocks.map((block) =>
+              block.type === "p" ? (
+                <p class="policy__text">
+                  {withEmail(block.text).map((part, index) => (
+                    <>
+                      {index > 0 && (
+                        <a href={`mailto:${CONTACT.privacyEmail}`} class="policy__link" dir="ltr">
+                          {CONTACT.privacyEmail}
+                        </a>
+                      )}
+                      {part}
+                    </>
+                  ))}
+                </p>
+              ) : (
+                <ul class="policy__list">
+                  {block.items.map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+              ),
+            )}
+          </section>
+        ))
+      }
+    </div>
+  </div>
+</article>
+
+<style>
+  .policy {
+    padding-block: calc(var(--space-24) + var(--space-4)) var(--space-20);
+  }
+
+  .policy__header {
+    max-width: 48rem;
+    margin-block-end: var(--space-12);
+  }
+
+  .policy__title {
+    margin: 0 0 var(--space-3);
+    font-size: var(--text-4xl);
+    font-weight: var(--font-bold);
+    line-height: var(--leading-tight);
+    color: var(--color-gray-900);
+  }
+
+  .policy__updated {
+    margin: 0 0 var(--space-6);
+    font-size: var(--text-sm);
+    color: var(--color-gray-600);
+  }
+
+  .policy__intro,
+  .policy__text {
+    margin: 0 0 var(--space-4);
+    font-size: var(--text-base);
+    line-height: var(--leading-relaxed);
+    color: var(--color-gray-700);
+    text-wrap: pretty;
+  }
+
+  .policy__intro {
+    font-size: var(--text-lg);
+  }
+
+  .policy__layout {
+    display: grid;
+    gap: var(--space-10);
+  }
+
+  .policy__toc {
+    padding: var(--space-5);
+    border: 1px solid var(--border-primary);
+    border-radius: var(--radius-lg);
+    background: var(--bg-secondary);
+  }
+
+  .policy__toc-title {
+    margin: 0 0 var(--space-3);
+    font-size: var(--text-sm);
+    font-weight: var(--font-semibold);
+    color: var(--color-gray-900);
+  }
+
+  .policy__toc-list {
+    display: grid;
+    gap: var(--space-2);
+    margin: 0;
+    padding-inline-start: var(--space-5);
+    font-size: var(--text-sm);
+    color: var(--color-gray-600);
+  }
+
+  .policy__toc-link {
+    color: var(--color-gray-700);
+    text-decoration: none;
+  }
+
+  .policy__toc-link:hover {
+    color: var(--color-primary);
+  }
+
+  .policy__body {
+    min-width: 0;
+    max-width: 48rem;
+  }
+
+  .policy__section {
+    padding-block: var(--space-8);
+    border-block-start: 1px solid var(--border-primary);
+  }
+
+  .policy__section:first-child {
+    padding-block-start: 0;
+    border-block-start: none;
+  }
+
+  .policy__section-title {
+    margin: 0 0 var(--space-4);
+    font-size: var(--text-2xl);
+    font-weight: var(--font-semibold);
+    line-height: var(--leading-snug);
+    color: var(--color-gray-900);
+  }
+
+  .policy__list {
+    display: grid;
+    gap: var(--space-2);
+    margin: 0 0 var(--space-4);
+    padding-inline-start: var(--space-6);
+    line-height: var(--leading-relaxed);
+    color: var(--color-gray-700);
+    list-style: disc;
+  }
+
+  .policy__link {
+    color: var(--color-primary);
+    font-weight: var(--font-medium);
+    overflow-wrap: anywhere;
+  }
+
+  .policy__link:hover {
+    text-decoration: underline;
+  }
+
+  .policy__toc-link:focus-visible,
+  .policy__link:focus-visible {
+    border-radius: var(--radius-sm);
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
+  @media (min-width: 1024px) {
+    .policy__layout {
+      grid-template-columns: 16rem minmax(0, 1fr);
+      align-items: start;
+      gap: var(--space-16);
+    }
+
+    .policy__toc {
+      position: sticky;
+      top: calc(var(--space-20) + var(--space-4));
+    }
+  }
+
+  @media (max-width: 640px) {
+    .policy {
+      padding-inline: var(--space-4);
+    }
+
+    .policy__title {
+      font-size: var(--text-3xl);
+    }
+  }
+
+  :global([data-theme="dark"]) .policy__updated,
+  :global([data-theme="dark"]) .policy__toc-list {
+    color: var(--color-gray-400);
+  }
+
+  :global([data-theme="dark"]) .policy__intro,
+  :global([data-theme="dark"]) .policy__text,
+  :global([data-theme="dark"]) .policy__list,
+  :global([data-theme="dark"]) .policy__toc-link {
+    color: var(--color-gray-300);
+  }
+</style>

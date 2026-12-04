@@ -18,3 +18,9 @@ export function getAlternateLocale(locale: Locale): Locale {
 export function getLocalePath(locale: Locale): string {
   return localeConfig[locale].path;
 }
+
+/** A page's path in a locale: no page is the home page; "privacy" is /privacy/ or /en/privacy/. */
+export function getPagePath(locale: Locale, page = ""): string {
+  const base = localeConfig[locale].path;
+  return page ? `${base}${page}/` : base;
+}
