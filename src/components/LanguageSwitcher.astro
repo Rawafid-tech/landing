@@ -1,7 +1,7 @@
 ---
 import {
   getAlternateLocale,
-  getLocalePath,
+  getPagePath,
   getTranslations,
   type Locale,
 } from "../i18n";
@@ -9,12 +9,14 @@ import {
 interface Props {
   locale: Locale;
   variant?: "compact" | "full";
+  /** Page slug, so the switch lands on the same page in the other language. */
+  page?: string;
 }
 
-const { locale, variant = "compact" } = Astro.props;
+const { locale, variant = "compact", page = "" } = Astro.props;
 const t = getTranslations(locale);
 const alternateLocale = getAlternateLocale(locale);
-const alternatePath = getLocalePath(alternateLocale);
+const alternatePath = getPagePath(alternateLocale, page);
 const label = locale === "ar" ? t.lang.switchToEn : t.lang.switchToAr;
 const display = locale === "ar" ? t.lang.shortEn : t.lang.shortAr;
 ---
