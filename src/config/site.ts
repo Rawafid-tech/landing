@@ -3,8 +3,8 @@
  * Leave a value empty ("") to hide whatever depends on it instead of shipping a placeholder.
  */
 
-/** Public URL of this landing site (canonical, hreflang, sitemap, structured data). */
-export const SITE_URL = "https://rawafid.app";
+/** Public URL of this landing site (canonical, hreflang, sitemap, structured data). Temporary Vercel host until a domain is bought; also update astro.config.mjs and public/robots.txt. */
+export const SITE_URL = "https://rawafid-tech.vercel.app";
 
 /** Rawafid web app. Temporary Vercel host until the custom app domain is ready. */
 export const APP_URL = "https://r-dashboard-lyart.vercel.app";
