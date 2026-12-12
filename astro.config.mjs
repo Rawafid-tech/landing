@@ -9,7 +9,17 @@ export default defineConfig({
   site: 'https://rawafid.site',
 
   vite: {
-    plugins: [tailwindcss()]
+    plugins: [tailwindcss()],
+    server: {
+      proxy: {
+        '/api/public/plans': { target: 'https://api.rawafid.site', changeOrigin: true },
+      },
+    },
+    preview: {
+      proxy: {
+        '/api/public/plans': { target: 'https://api.rawafid.site', changeOrigin: true },
+      },
+    },
   },
 
   i18n: {

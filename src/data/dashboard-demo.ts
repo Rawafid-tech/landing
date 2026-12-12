@@ -150,9 +150,9 @@ const AR_DEMO: DemoLocaleData = {
   viewAll: "عرض الكل",
   courierTitle: "أداء الشركات",
   couriers: [
-    { name: "Bosta", pct: 65 },
-    { name: "J&T Express", pct: 22 },
-    { name: "Aramex", pct: 13 },
+    { name: "Bosta", pct: 45 },
+    { name: "ARCO", pct: 33 },
+    { name: "Mylerz", pct: 22 },
   ],
   shipmentsTitle: "الشحنات",
   returnsTitle: "المرتجعات",
@@ -183,18 +183,18 @@ const AR_DEMO: DemoLocaleData = {
   shipRows: [
     { id: "1", ref: "#RW-2847", customer: "أحمد محمد", city: "القاهرة", courier: "Bosta", status: "delivered", amount: "450 ج.م", date: "14 يون" },
     { id: "2", ref: "#RW-2846", customer: "سارة علي", city: "الإسكندرية", courier: "Bosta", status: "transit", amount: "320 ج.م", date: "14 يون" },
-    { id: "3", ref: "#RW-2845", customer: "محمد خالد", city: "الجيزة", courier: "J&T Express", status: "pending", amount: "180 ج.م", date: "13 يون" },
+    { id: "3", ref: "#RW-2845", customer: "محمد خالد", city: "الجيزة", courier: "ARCO", status: "pending", amount: "180 ج.م", date: "13 يون" },
     { id: "4", ref: "#RW-2844", customer: "نور حسن", city: "المنصورة", courier: "Bosta", status: "delivered", amount: "890 ج.م", date: "13 يون" },
-    { id: "5", ref: "#RW-2843", customer: "علي سالم", city: "القاهرة", courier: "Aramex", status: "failed", amount: "650 ج.م", date: "12 يون" },
+    { id: "5", ref: "#RW-2843", customer: "علي سالم", city: "القاهرة", courier: "Mylerz", status: "failed", amount: "650 ج.م", date: "12 يون" },
     { id: "6", ref: "#RW-2842", customer: "ريم عمر", city: "طنطا", courier: "Bosta", status: "transit", amount: "210 ج.م", date: "12 يون" },
-    { id: "7", ref: "#RW-2841", customer: "كريم فاروق", city: "القاهرة", courier: "J&T Express", status: "delivered", amount: "740 ج.م", date: "11 يون" },
+    { id: "7", ref: "#RW-2841", customer: "كريم فاروق", city: "القاهرة", courier: "ARCO", status: "delivered", amount: "740 ج.م", date: "11 يون" },
     { id: "8", ref: "#RW-2840", customer: "منة الله عادل", city: "الإسكندرية", courier: "Bosta", status: "pending", amount: "380 ج.م", date: "11 يون" },
   ],
   returnRows: [
     { id: "1", ref: "#RT-582", shipRef: "#RW-2831", customer: "خالد عمر", reason: "رفض الاستلام", courier: "Bosta", status: "pending", date: "14 يون" },
-    { id: "2", ref: "#RT-581", shipRef: "#RW-2829", customer: "ليلى سمير", reason: "منتج تالف", courier: "J&T Express", status: "collected", date: "13 يون" },
+    { id: "2", ref: "#RT-581", shipRef: "#RW-2829", customer: "ليلى سمير", reason: "منتج تالف", courier: "ARCO", status: "collected", date: "13 يون" },
     { id: "3", ref: "#RT-580", shipRef: "#RW-2825", customer: "يوسف ناصر", reason: "تغيير رأي", courier: "Bosta", status: "refunded", date: "12 يون" },
-    { id: "4", ref: "#RT-579", shipRef: "#RW-2820", customer: "هنا حسام", reason: "عنوان خاطئ", courier: "Aramex", status: "pending", date: "11 يون" },
+    { id: "4", ref: "#RT-579", shipRef: "#RW-2820", customer: "هنا حسام", reason: "عنوان خاطئ", courier: "Mylerz", status: "pending", date: "11 يون" },
   ],
 };
 
@@ -225,9 +225,9 @@ const EN_DEMO: DemoLocaleData = {
   viewAll: "View all",
   courierTitle: "Courier Performance",
   couriers: [
-    { name: "Bosta", pct: 65 },
-    { name: "J&T Express", pct: 22 },
-    { name: "Aramex", pct: 13 },
+    { name: "Bosta", pct: 45 },
+    { name: "ARCO", pct: 33 },
+    { name: "Mylerz", pct: 22 },
   ],
   shipmentsTitle: "Shipments",
   returnsTitle: "Returns",
@@ -258,18 +258,18 @@ const EN_DEMO: DemoLocaleData = {
   shipRows: [
     { id: "1", ref: "#RW-2847", customer: "Ahmed Mohamed", city: "Cairo", courier: "Bosta", status: "delivered", amount: "450 EGP", date: "14 Jun" },
     { id: "2", ref: "#RW-2846", customer: "Sara Ali", city: "Alexandria", courier: "Bosta", status: "transit", amount: "320 EGP", date: "14 Jun" },
-    { id: "3", ref: "#RW-2845", customer: "Mohamed Khaled", city: "Giza", courier: "J&T Express", status: "pending", amount: "180 EGP", date: "13 Jun" },
+    { id: "3", ref: "#RW-2845", customer: "Mohamed Khaled", city: "Giza", courier: "ARCO", status: "pending", amount: "180 EGP", date: "13 Jun" },
     { id: "4", ref: "#RW-2844", customer: "Nour Hassan", city: "Mansoura", courier: "Bosta", status: "delivered", amount: "890 EGP", date: "13 Jun" },
-    { id: "5", ref: "#RW-2843", customer: "Ali Salem", city: "Cairo", courier: "Aramex", status: "failed", amount: "650 EGP", date: "12 Jun" },
+    { id: "5", ref: "#RW-2843", customer: "Ali Salem", city: "Cairo", courier: "Mylerz", status: "failed", amount: "650 EGP", date: "12 Jun" },
     { id: "6", ref: "#RW-2842", customer: "Reem Omar", city: "Tanta", courier: "Bosta", status: "transit", amount: "210 EGP", date: "12 Jun" },
-    { id: "7", ref: "#RW-2841", customer: "Karim Farouk", city: "Cairo", courier: "J&T Express", status: "delivered", amount: "740 EGP", date: "11 Jun" },
+    { id: "7", ref: "#RW-2841", customer: "Karim Farouk", city: "Cairo", courier: "ARCO", status: "delivered", amount: "740 EGP", date: "11 Jun" },
     { id: "8", ref: "#RW-2840", customer: "Menna Adel", city: "Alexandria", courier: "Bosta", status: "pending", amount: "380 EGP", date: "11 Jun" },
   ],
   returnRows: [
     { id: "1", ref: "#RT-582", shipRef: "#RW-2831", customer: "Khaled Omar", reason: "Refused delivery", courier: "Bosta", status: "pending", date: "14 Jun" },
-    { id: "2", ref: "#RT-581", shipRef: "#RW-2829", customer: "Layla Samir", reason: "Damaged product", courier: "J&T Express", status: "collected", date: "13 Jun" },
+    { id: "2", ref: "#RT-581", shipRef: "#RW-2829", customer: "Layla Samir", reason: "Damaged product", courier: "ARCO", status: "collected", date: "13 Jun" },
     { id: "3", ref: "#RT-580", shipRef: "#RW-2825", customer: "Youssef Nasser", reason: "Changed mind", courier: "Bosta", status: "refunded", date: "12 Jun" },
-    { id: "4", ref: "#RT-579", shipRef: "#RW-2820", customer: "Hana Hossam", reason: "Wrong address", courier: "Aramex", status: "pending", date: "11 Jun" },
+    { id: "4", ref: "#RT-579", shipRef: "#RW-2820", customer: "Hana Hossam", reason: "Wrong address", courier: "Mylerz", status: "pending", date: "11 Jun" },
   ],
 };
 

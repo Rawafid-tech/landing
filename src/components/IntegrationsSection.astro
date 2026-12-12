@@ -12,10 +12,14 @@ const t = getTranslations(locale);
 const { integrationsSection: s } = t;
 
 import shopifyLogo from "../assets/logos/shopify.svg";
-import easyordersLogo from "../assets/logos/easyorders.png";
+import woocommerceLogo from "../assets/logos/woocommerce.svg";
 import bostaLogo from "../assets/logos/bosta.png";
-import jtLogo from "../assets/logos/jt-express.svg";
-import aramexLogo from "../assets/logos/aramex.svg";
+import arcoLogo from "../assets/logos/arco.png";
+import turboLogo from "../assets/logos/turbo.png";
+import mylerzLogo from "../assets/logos/mylerz.png";
+import wingezzLogo from "../assets/logos/wingezz.png";
+import wavexLogo from "../assets/logos/wavex.png";
+import amanLogo from "../assets/logos/aman.png";
 import rawafidMark from "../assets/brand/rawafid-mark.svg";
 
 type IntegrationIcon =
@@ -24,12 +28,18 @@ type IntegrationIcon =
 
 // Brand logos. "mark" = square app icon, "wordmark" = wide text logo (sized differently on the plate).
 // Custom API has no third-party logo: it's Rawafid's own API, so it gets a "Rawafid mark + API" lockup.
-const LOGOS: Partial<Record<IntegrationIcon, { src: ImageMetadata; kind: "mark" | "wordmark" }>> = {
+const LOGOS: Partial<
+  Record<IntegrationIcon, { src: ImageMetadata; kind: "mark" | "wordmark"; plate?: "dark" }>
+> = {
   shopify: { src: shopifyLogo, kind: "wordmark" },
-  easyorders: { src: easyordersLogo, kind: "mark" },
+  woocommerce: { src: woocommerceLogo, kind: "mark" },
   bosta: { src: bostaLogo, kind: "mark" },
-  jt: { src: jtLogo, kind: "wordmark" },
-  aramex: { src: aramexLogo, kind: "wordmark" },
+  arco: { src: arcoLogo, kind: "mark" },
+  turbo: { src: turboLogo, kind: "wordmark", plate: "dark" },
+  mylerz: { src: mylerzLogo, kind: "wordmark" },
+  wingezz: { src: wingezzLogo, kind: "wordmark" },
+  wavex: { src: wavexLogo, kind: "wordmark" },
+  aman: { src: amanLogo, kind: "mark" },
 };
 
 const groups = [
@@ -86,7 +96,13 @@ const rowCount = Math.max(s.stores.length, s.couriers.length);
                 {group.items.map((item, i) => (
                   <li class={`int-row int-row--${group.side}`} data-reveal style={`--reveal-delay: ${i * 90}ms`}>
                     <article class={`int-card int-card--${group.side}`}>
-                      <div class={`int-card__logo ${LOGOS[item.icon] ? `int-card__logo--${LOGOS[item.icon]!.kind}` : "int-card__logo--api"}`}>
+                      <div
+                        class:list={[
+                          "int-card__logo",
+                          LOGOS[item.icon] ? `int-card__logo--${LOGOS[item.icon]!.kind}` : "int-card__logo--api",
+                          LOGOS[item.icon]?.plate === "dark" && "int-card__logo--dark",
+                        ]}
+                      >
                         {LOGOS[item.icon] ? (
                           <Image
                             src={LOGOS[item.icon]!.src}
@@ -547,6 +563,12 @@ const rowCount = Math.max(s.stores.length, s.couriers.length);
   [data-theme="dark"] .int-card__logo {
     border-color: transparent;
     background: #f8fafc;
+  }
+
+  .int-card__logo--dark,
+  [data-theme="dark"] .int-card__logo--dark {
+    border-color: transparent;
+    background: #0f0a1a;
   }
 
   .int-card__content {

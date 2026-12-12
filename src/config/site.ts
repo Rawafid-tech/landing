@@ -12,7 +12,7 @@ export const SIGNUP_URL = `${APP_URL}/register`;
 export const LOGIN_URL = `${APP_URL}/login`;
 
 export const CONTACT = {
-  email: "hossamyehia@easyorders.eg",
+  email: "hossamyehya477@gmail.com",
   /** Display format, e.g. "+20 100 123 4567". */
   phone: "+201206001955",
   /** Any format, e.g. "+20 100 123 4567"; normalized to digits for wa.me links. */

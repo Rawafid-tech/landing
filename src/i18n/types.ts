@@ -1,3 +1,5 @@
+import type { PricingLabels } from "../lib/pricing";
+
 export type Locale = "ar" | "en";
 
 export interface NavLinkTranslation {
@@ -134,13 +136,13 @@ export interface Translations {
     subheadline: string;
     stores: readonly {
       id: string;
-      icon: "shopify" | "easyorders" | "api";
+      icon: "shopify" | "woocommerce" | "api";
       name: string;
       description: string;
     }[];
     couriers: readonly {
       id: string;
-      icon: "bosta" | "jt" | "aramex";
+      icon: "bosta" | "arco" | "turbo" | "mylerz" | "wingezz" | "wavex" | "aman";
       name: string;
       description: string;
     }[];
@@ -167,26 +169,7 @@ export interface Translations {
       annual: string;
       annualSave: string;
     };
-    plans: readonly {
-      id: "starter" | "growth" | "enterprise";
-      name: string;
-      tagline: string;
-      priceType: "free" | "numeric" | "custom";
-      monthlyPrice?: string;
-      annualPrice?: string;
-      priceSuffix?: string;
-      annualNote?: string;
-      freeLabel?: string;
-      freeSub?: string;
-      customLabel?: string;
-      customSub?: string;
-      popular?: boolean;
-      popularBadge?: string;
-      features: readonly string[];
-      cta: string;
-      ctaTarget: "signup" | "contact";
-      ctaVariant: "primary" | "secondary";
-    }[];
+    labels: PricingLabels;
     featuresHeading: string;
     priceUpdated: string;
     trust: {

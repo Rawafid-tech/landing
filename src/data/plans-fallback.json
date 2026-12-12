@@ -1,0 +1,534 @@
+{
+  "ar": [
+    {
+      "code": "FREE",
+      "name": "مجاني",
+      "description": "جرّب روافد باستخدام محدود — مجاناً للأبد",
+      "highlighted": false,
+      "customPricing": false,
+      "tiers": [
+        {
+          "shipmentsPerMonth": 50,
+          "monthlyPrice": 0.0,
+          "yearlyPrice": 0.0
+        }
+      ],
+      "features": [
+        {
+          "label": "تتبّع الشحنات",
+          "type": "BOOLEAN",
+          "number": null,
+          "enabled": true,
+          "text": null
+        },
+        {
+          "label": "المرتجعات والاستبدال",
+          "type": "BOOLEAN",
+          "number": null,
+          "enabled": true,
+          "text": null
+        },
+        {
+          "label": "التقارير والتحليلات",
+          "type": "BOOLEAN",
+          "number": null,
+          "enabled": false,
+          "text": null
+        },
+        {
+          "label": "Webhooks و API",
+          "type": "BOOLEAN",
+          "number": null,
+          "enabled": false,
+          "text": null
+        },
+        {
+          "label": "دعم بالإيميل",
+          "type": "BOOLEAN",
+          "number": null,
+          "enabled": true,
+          "text": null
+        },
+        {
+          "label": "دعم بأولوية",
+          "type": "BOOLEAN",
+          "number": null,
+          "enabled": false,
+          "text": null
+        },
+        {
+          "label": "دعم 24/7",
+          "type": "BOOLEAN",
+          "number": null,
+          "enabled": false,
+          "text": null
+        },
+        {
+          "label": "مدير حساب مخصص",
+          "type": "BOOLEAN",
+          "number": null,
+          "enabled": false,
+          "text": null
+        },
+        {
+          "label": "ضمان SLA",
+          "type": "BOOLEAN",
+          "number": null,
+          "enabled": false,
+          "text": null
+        }
+      ],
+      "limits": {
+        "carriers": 2,
+        "stores": 1,
+        "users": 5
+      }
+    },
+    {
+      "code": "LAUNCH",
+      "name": "الانطلاق",
+      "description": "للمتاجر النامية",
+      "highlighted": true,
+      "customPricing": false,
+      "tiers": [
+        {
+          "shipmentsPerMonth": 500,
+          "monthlyPrice": 299.0,
+          "yearlyPrice": 2990.0
+        },
+        {
+          "shipmentsPerMonth": 1000,
+          "monthlyPrice": 399.0,
+          "yearlyPrice": 3990.0
+        }
+      ],
+      "features": [
+        {
+          "label": "تتبّع الشحنات",
+          "type": "BOOLEAN",
+          "number": null,
+          "enabled": true,
+          "text": null
+        },
+        {
+          "label": "المرتجعات والاستبدال",
+          "type": "BOOLEAN",
+          "number": null,
+          "enabled": true,
+          "text": null
+        },
+        {
+          "label": "التقارير والتحليلات",
+          "type": "BOOLEAN",
+          "number": null,
+          "enabled": true,
+          "text": null
+        },
+        {
+          "label": "Webhooks و API",
+          "type": "BOOLEAN",
+          "number": null,
+          "enabled": true,
+          "text": null
+        },
+        {
+          "label": "دعم بالإيميل",
+          "type": "BOOLEAN",
+          "number": null,
+          "enabled": true,
+          "text": null
+        },
+        {
+          "label": "دعم بأولوية",
+          "type": "BOOLEAN",
+          "number": null,
+          "enabled": true,
+          "text": null
+        },
+        {
+          "label": "دعم 24/7",
+          "type": "BOOLEAN",
+          "number": null,
+          "enabled": false,
+          "text": null
+        },
+        {
+          "label": "مدير حساب مخصص",
+          "type": "BOOLEAN",
+          "number": null,
+          "enabled": false,
+          "text": null
+        },
+        {
+          "label": "ضمان SLA",
+          "type": "BOOLEAN",
+          "number": null,
+          "enabled": false,
+          "text": null
+        }
+      ],
+      "limits": {
+        "carriers": null,
+        "stores": null,
+        "users": null
+      }
+    },
+    {
+      "code": "BUSINESS",
+      "name": "باقة الأعمال",
+      "description": "شحنات غير محدودة",
+      "highlighted": false,
+      "customPricing": false,
+      "tiers": [
+        {
+          "shipmentsPerMonth": 999999,
+          "monthlyPrice": 500.0,
+          "yearlyPrice": 5000.0
+        }
+      ],
+      "features": [
+        {
+          "label": "الشحنات",
+          "type": "UNLIMITED",
+          "number": null,
+          "enabled": null,
+          "text": null
+        },
+        {
+          "label": "تتبّع الشحنات",
+          "type": "BOOLEAN",
+          "number": null,
+          "enabled": true,
+          "text": null
+        },
+        {
+          "label": "المرتجعات والاستبدال",
+          "type": "BOOLEAN",
+          "number": null,
+          "enabled": true,
+          "text": null
+        },
+        {
+          "label": "التقارير والتحليلات",
+          "type": "BOOLEAN",
+          "number": null,
+          "enabled": true,
+          "text": null
+        },
+        {
+          "label": "Webhooks و API",
+          "type": "BOOLEAN",
+          "number": null,
+          "enabled": true,
+          "text": null
+        },
+        {
+          "label": "دعم بالإيميل",
+          "type": "BOOLEAN",
+          "number": null,
+          "enabled": true,
+          "text": null
+        },
+        {
+          "label": "دعم بأولوية",
+          "type": "BOOLEAN",
+          "number": null,
+          "enabled": true,
+          "text": null
+        },
+        {
+          "label": "دعم 24/7",
+          "type": "BOOLEAN",
+          "number": null,
+          "enabled": true,
+          "text": null
+        },
+        {
+          "label": "مدير حساب مخصص",
+          "type": "BOOLEAN",
+          "number": null,
+          "enabled": true,
+          "text": null
+        },
+        {
+          "label": "ضمان SLA",
+          "type": "BOOLEAN",
+          "number": null,
+          "enabled": true,
+          "text": null
+        }
+      ],
+      "limits": {
+        "carriers": null,
+        "stores": null,
+        "users": null
+      }
+    }
+  ],
+  "en": [
+    {
+      "code": "FREE",
+      "name": "Free",
+      "description": "Try Rawafid with limited usage — free forever",
+      "highlighted": false,
+      "customPricing": false,
+      "tiers": [
+        {
+          "shipmentsPerMonth": 50,
+          "monthlyPrice": 0.0,
+          "yearlyPrice": 0.0
+        }
+      ],
+      "features": [
+        {
+          "label": "Shipment tracking",
+          "type": "BOOLEAN",
+          "number": null,
+          "enabled": true,
+          "text": null
+        },
+        {
+          "label": "Returns & exchanges",
+          "type": "BOOLEAN",
+          "number": null,
+          "enabled": true,
+          "text": null
+        },
+        {
+          "label": "Analytics & reports",
+          "type": "BOOLEAN",
+          "number": null,
+          "enabled": false,
+          "text": null
+        },
+        {
+          "label": "Webhooks & API",
+          "type": "BOOLEAN",
+          "number": null,
+          "enabled": false,
+          "text": null
+        },
+        {
+          "label": "Email support",
+          "type": "BOOLEAN",
+          "number": null,
+          "enabled": true,
+          "text": null
+        },
+        {
+          "label": "Priority support",
+          "type": "BOOLEAN",
+          "number": null,
+          "enabled": false,
+          "text": null
+        },
+        {
+          "label": "24/7 support",
+          "type": "BOOLEAN",
+          "number": null,
+          "enabled": false,
+          "text": null
+        },
+        {
+          "label": "Dedicated account manager",
+          "type": "BOOLEAN",
+          "number": null,
+          "enabled": false,
+          "text": null
+        },
+        {
+          "label": "SLA guarantee",
+          "type": "BOOLEAN",
+          "number": null,
+          "enabled": false,
+          "text": null
+        }
+      ],
+      "limits": {
+        "carriers": 2,
+        "stores": 1,
+        "users": 5
+      }
+    },
+    {
+      "code": "LAUNCH",
+      "name": "Launch",
+      "description": "For growing stores",
+      "highlighted": true,
+      "customPricing": false,
+      "tiers": [
+        {
+          "shipmentsPerMonth": 500,
+          "monthlyPrice": 299.0,
+          "yearlyPrice": 2990.0
+        },
+        {
+          "shipmentsPerMonth": 1000,
+          "monthlyPrice": 399.0,
+          "yearlyPrice": 3990.0
+        }
+      ],
+      "features": [
+        {
+          "label": "Shipment tracking",
+          "type": "BOOLEAN",
+          "number": null,
+          "enabled": true,
+          "text": null
+        },
+        {
+          "label": "Returns & exchanges",
+          "type": "BOOLEAN",
+          "number": null,
+          "enabled": true,
+          "text": null
+        },
+        {
+          "label": "Analytics & reports",
+          "type": "BOOLEAN",
+          "number": null,
+          "enabled": true,
+          "text": null
+        },
+        {
+          "label": "Webhooks & API",
+          "type": "BOOLEAN",
+          "number": null,
+          "enabled": true,
+          "text": null
+        },
+        {
+          "label": "Email support",
+          "type": "BOOLEAN",
+          "number": null,
+          "enabled": true,
+          "text": null
+        },
+        {
+          "label": "Priority support",
+          "type": "BOOLEAN",
+          "number": null,
+          "enabled": true,
+          "text": null
+        },
+        {
+          "label": "24/7 support",
+          "type": "BOOLEAN",
+          "number": null,
+          "enabled": false,
+          "text": null
+        },
+        {
+          "label": "Dedicated account manager",
+          "type": "BOOLEAN",
+          "number": null,
+          "enabled": false,
+          "text": null
+        },
+        {
+          "label": "SLA guarantee",
+          "type": "BOOLEAN",
+          "number": null,
+          "enabled": false,
+          "text": null
+        }
+      ],
+      "limits": {
+        "carriers": null,
+        "stores": null,
+        "users": null
+      }
+    },
+    {
+      "code": "BUSINESS",
+      "name": "Business",
+      "description": "Unlimited shipments",
+      "highlighted": false,
+      "customPricing": false,
+      "tiers": [
+        {
+          "shipmentsPerMonth": 999999,
+          "monthlyPrice": 500.0,
+          "yearlyPrice": 5000.0
+        }
+      ],
+      "features": [
+        {
+          "label": "Shipments",
+          "type": "UNLIMITED",
+          "number": null,
+          "enabled": null,
+          "text": null
+        },
+        {
+          "label": "Shipment tracking",
+          "type": "BOOLEAN",
+          "number": null,
+          "enabled": true,
+          "text": null
+        },
+        {
+          "label": "Returns & exchanges",
+          "type": "BOOLEAN",
+          "number": null,
+          "enabled": true,
+          "text": null
+        },
+        {
+          "label": "Analytics & reports",
+          "type": "BOOLEAN",
+          "number": null,
+          "enabled": true,
+          "text": null
+        },
+        {
+          "label": "Webhooks & API",
+          "type": "BOOLEAN",
+          "number": null,
+          "enabled": true,
+          "text": null
+        },
+        {
+          "label": "Email support",
+          "type": "BOOLEAN",
+          "number": null,
+          "enabled": true,
+          "text": null
+        },
+        {
+          "label": "Priority support",
+          "type": "BOOLEAN",
+          "number": null,
+          "enabled": true,
+          "text": null
+        },
+        {
+          "label": "24/7 support",
+          "type": "BOOLEAN",
+          "number": null,
+          "enabled": true,
+          "text": null
+        },
+        {
+          "label": "Dedicated account manager",
+          "type": "BOOLEAN",
+          "number": null,
+          "enabled": true,
+          "text": null
+        },
+        {
+          "label": "SLA guarantee",
+          "type": "BOOLEAN",
+          "number": null,
+          "enabled": true,
+          "text": null
+        }
+      ],
+      "limits": {
+        "carriers": null,
+        "stores": null,
+        "users": null
+      }
+    }
+  ]
+}

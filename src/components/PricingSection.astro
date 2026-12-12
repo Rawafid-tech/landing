@@ -2,6 +2,17 @@
 import SectionHeader from "./SectionHeader.astro";
 import { getTranslations, type Locale } from "../i18n";
 import { SIGNUP_URL, SITE_URL, getContactHref } from "../config/site";
+import plansFallback from "../data/plans-fallback.json";
+import {
+  PLANS_API_URL,
+  PLANS_PATH,
+  bestAnnualSaving,
+  fillTemplate,
+  isFreePlan,
+  parsePlans,
+  renderPlanCards,
+  type PricingCopy,
+} from "../lib/pricing";
 
 interface Props {
   locale?: Locale;
@@ -13,6 +24,24 @@ const { pricingSection: s } = t;
 
 const ctaHrefs = { signup: SIGNUP_URL, contact: getContactHref() } as const;
 const siteUrl = Astro.site ?? SITE_URL;
+const copy: PricingCopy = { labels: s.labels, featuresHeading: s.featuresHeading };
+
+async function fetchLivePlans() {
+  try {
+    const response = await fetch(PLANS_API_URL, {
+      headers: { Accept: "application/json", "Accept-Language": locale },
+      signal: AbortSignal.timeout(10_000),
+    });
+    return response.ok ? parsePlans(await response.json()) : null;
+  } catch {
+    return null;
+  }
+}
+
+const plans = (await fetchLivePlans()) ?? parsePlans(plansFallback[locale]) ?? [];
+
+const saving = bestAnnualSaving(plans);
+const cardsHtml = renderPlanCards(plans, copy, ctaHrefs);
 
 const TRUST_ICONS = {
   local:
@@ -22,7 +51,6 @@ const TRUST_ICONS = {
   ease: '<path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/>',
 } as const;
 
-// Only plans with a published price become offers; Enterprise is quote-based.
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
@@ -32,32 +60,43 @@ const structuredData = {
   operatingSystem: "Web",
   url: new URL("/", siteUrl).href,
   description: t.meta.description,
-  offers: s.plans.flatMap((plan) => {
-    if (plan.priceType === "free") {
-      return [{ "@type": "Offer", name: plan.name, price: "0", priceCurrency: "EGP" }];
-    }
-    if (plan.priceType === "numeric" && plan.monthlyPrice) {
-      return [
-        {
-          "@type": "Offer",
-          name: plan.name,
-          price: plan.monthlyPrice,
+  offers: plans.flatMap((plan) => {
+    const tier = plan.tiers[0];
+    if (plan.customPricing || !tier) return [];
+    const price = isFreePlan(plan) ? "0" : String(tier.monthlyPrice);
+    return [
+      {
+        "@type": "Offer",
+        name: plan.name,
+        price,
+        priceCurrency: "EGP",
+        priceSpecification: {
+          "@type": "UnitPriceSpecification",
+          price,
           priceCurrency: "EGP",
-          priceSpecification: {
-            "@type": "UnitPriceSpecification",
-            price: plan.monthlyPrice,
-            priceCurrency: "EGP",
-            unitCode: "MON",
-          },
+          unitCode: "MON",
         },
-      ];
-    }
-    return [];
+      },
+    ];
   }),
 };
 ---
 
-<section id="pricing" class="pricing-section" aria-labelledby="pricing-heading" data-pricing>
+<section
+  id="pricing"
+  class="pricing-section"
+  aria-labelledby="pricing-heading"
+  data-pricing
+  data-locale={locale}
+  data-plans-path={PLANS_PATH}
+  data-plans={JSON.stringify(plans)}
+  data-copy={JSON.stringify(copy)}
+  data-hrefs={JSON.stringify(ctaHrefs)}
+  data-save-template={s.billing.annualSave}
+  data-period-template={s.priceUpdated}
+  data-period-monthly={s.billing.monthly}
+  data-period-annual={s.billing.annual}
+>
   <div class="pricing-section__glow pricing-section__glow--start" aria-hidden="true"></div>
   <div class="pricing-section__glow pricing-section__glow--end" aria-hidden="true"></div>
 
@@ -87,8 +126,12 @@ const structuredData = {
           <label class="pricing-toggle__btn relative z-[1] flex min-h-[2.75rem] flex-col items-center justify-center gap-0.5 rounded-full px-3 py-2 text-sm font-semibold leading-tight">
             <input type="radio" name="billing-period" value="annual" class="visually-hidden" data-billing-input />
             <span>{s.billing.annual}</span>
-            <span class="pricing-toggle__save rounded-full px-2 py-px text-[0.625rem] font-bold leading-none tracking-wide">
-              {s.billing.annualSave}
+            <span
+              class="pricing-toggle__save rounded-full px-2 py-px text-[0.625rem] font-bold leading-none tracking-wide"
+              hidden={saving === null}
+              data-annual-save
+            >
+              {saving !== null && fillTemplate(s.billing.annualSave, { percent: String(saving) })}
             </span>
           </label>
         </div>
@@ -96,113 +139,7 @@ const structuredData = {
 
       <p class="visually-hidden" aria-live="polite" aria-atomic="true" data-billing-status></p>
 
-      <ul class="pricing-grid m-0 w-full list-none p-0" role="list">
-        {
-          s.plans.map((plan, index) => (
-            <li
-              class={`pricing-grid__item pricing-grid__item--${plan.id} min-w-0`}
-              data-reveal
-              style={`--reveal-delay: ${index * 90}ms`}
-            >
-              <article
-                class:list={[
-                  `pricing-card pricing-card--${plan.id} group relative flex h-full flex-col`,
-                  plan.popular && "pricing-card--popular",
-                ]}
-                aria-labelledby={`pricing-plan-${plan.id}-name`}
-              >
-                {plan.popular && plan.popularBadge && (
-                  <div class="pricing-card__badge-wrap">
-                    <span class="pricing-popular-badge inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[0.6875rem] font-bold uppercase tracking-wide">
-                      <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="shrink-0">
-                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
-                      </svg>
-                      {plan.popularBadge}
-                    </span>
-                  </div>
-                )}
-
-                <header class="pricing-card__header flex flex-col gap-4">
-                  <div class="flex flex-col gap-1.5">
-                    <h3 id={`pricing-plan-${plan.id}-name`} class="pricing-card__name text-xl font-bold">
-                      {plan.name}
-                    </h3>
-                    <p class="pricing-card__tagline text-sm leading-relaxed">{plan.tagline}</p>
-                  </div>
-
-                  <div class="pricing-price min-h-[4rem] sm:min-h-[4.5rem]">
-                    {plan.priceType === "free" && (
-                      <div class="flex flex-col gap-1">
-                        <span class="pricing-price__amount text-[2rem] font-bold leading-none tracking-tight sm:text-4xl lg:text-[2.75rem]">
-                          {plan.freeLabel}
-                        </span>
-                        {plan.freeSub && <span class="pricing-price__sub text-sm font-medium">{plan.freeSub}</span>}
-                      </div>
-                    )}
-
-                    {plan.priceType === "custom" && (
-                      <div class="flex flex-col gap-1">
-                        <span class="pricing-price__amount text-[2rem] font-bold leading-none tracking-tight sm:text-4xl lg:text-[2.75rem]">
-                          {plan.customLabel}
-                        </span>
-                        {plan.customSub && <span class="pricing-price__sub text-sm font-medium">{plan.customSub}</span>}
-                      </div>
-                    )}
-
-                    {plan.priceType === "numeric" &&
-                      (["monthly", "annual"] as const).map((period) => (
-                        <div class={`pricing-price__period pricing-price__period--${period}`}>
-                          <div class="flex flex-wrap items-end gap-x-2 gap-y-1">
-                            <span
-                              class="pricing-price__amount text-[2rem] font-bold tabular-nums leading-none tracking-tight sm:text-4xl lg:text-[2.75rem]"
-                              dir="ltr"
-                            >
-                              {period === "monthly" ? plan.monthlyPrice : plan.annualPrice}
-                            </span>
-                            {plan.priceSuffix && (
-                              <span class="pricing-price__suffix pb-1 text-sm font-medium">{plan.priceSuffix}</span>
-                            )}
-                          </div>
-                          {period === "annual" && plan.annualNote && (
-                            <span class="pricing-price__sub mt-1 block text-sm font-medium">{plan.annualNote}</span>
-                          )}
-                        </div>
-                      ))}
-                  </div>
-                </header>
-
-                <div class="pricing-card__divider" aria-hidden="true"></div>
-
-                <div class="pricing-card__body flex flex-1 flex-col">
-                  <p class="visually-hidden">{s.featuresHeading}</p>
-                  <ul class="pricing-card__features m-0 flex flex-col gap-3 p-0" role="list">
-                    {plan.features.map((feature) => (
-                      <li class="pricing-card__feature flex items-start gap-3 text-sm leading-relaxed">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="pricing-check-icon block shrink-0">
-                          <path d="M20 6 9 17l-5-5" />
-                        </svg>
-                        <span>{feature}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <footer class="pricing-card__footer mt-auto">
-                  <a
-                    href={ctaHrefs[plan.ctaTarget]}
-                    class:list={[
-                      "btn pricing-card__cta w-full",
-                      plan.ctaVariant === "primary" ? "btn-primary" : "btn-secondary",
-                    ]}
-                  >
-                    {plan.cta}
-                  </a>
-                </footer>
-              </article>
-            </li>
-          ))
-        }
-      </ul>
+      <ul class="pricing-grid m-0 w-full list-none p-0" role="list" data-plan-grid set:html={cardsHtml} />
 
       <ul class="pricing-trust" role="list" aria-label={s.trust.label}>
         {
@@ -225,13 +162,90 @@ const structuredData = {
 
 <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
 
-<script define:vars={{ monthly: s.billing.monthly, annual: s.billing.annual, template: s.priceUpdated }}>
-  // Announce price changes to screen readers; the visual swap is pure CSS.
-  var status = document.querySelector("[data-billing-status]");
-  document.querySelectorAll("[data-billing-input]").forEach(function (input) {
-    input.addEventListener("change", function () {
-      if (status) status.textContent = template.replace("{period}", input.value === "annual" ? annual : monthly);
+<script>
+  import { PLANS_PATH, bestAnnualSaving, fillTemplate, parsePlans, renderPlanCards } from "../lib/pricing";
+  import type { PricingCopy, PricingHrefs } from "../lib/pricing";
+
+  const REFRESH_TIMEOUT_MS = 8000;
+
+  function readJson<T>(value: string | undefined): T | null {
+    if (!value) return null;
+    try {
+      return JSON.parse(value) as T;
+    } catch {
+      return null;
+    }
+  }
+
+  function showTier(card: Element, index: string) {
+    card.querySelectorAll<HTMLElement>("[data-tier-panel]").forEach((panel) => {
+      panel.hidden = panel.dataset.tierPanel !== index;
     });
+  }
+
+  function enableTierPickers(grid: HTMLElement) {
+    grid.querySelectorAll<HTMLElement>("[data-tier-picker]").forEach((picker) => {
+      picker.hidden = false;
+    });
+  }
+
+  async function refreshPlans(section: HTMLElement, grid: HTMLElement) {
+    const { locale = "ar", plansPath = PLANS_PATH } = section.dataset;
+    const copy = readJson<PricingCopy>(section.dataset.copy);
+    const hrefs = readJson<PricingHrefs>(section.dataset.hrefs);
+    if (!copy || !hrefs) return;
+
+    let plans;
+    try {
+      const response = await fetch(plansPath, {
+        headers: { Accept: "application/json", "Accept-Language": locale },
+        signal: AbortSignal.timeout(REFRESH_TIMEOUT_MS),
+      });
+      if (!response.ok) return;
+      plans = parsePlans(await response.json());
+    } catch {
+      return;
+    }
+    if (!plans || JSON.stringify(plans) === section.dataset.plans) return;
+
+    section.dataset.plans = JSON.stringify(plans);
+    grid.innerHTML = renderPlanCards(plans, copy, hrefs, { revealed: true });
+    enableTierPickers(grid);
+
+    const badge = section.querySelector<HTMLElement>("[data-annual-save]");
+    const saving = bestAnnualSaving(plans);
+    if (badge) {
+      badge.hidden = saving === null;
+      badge.textContent =
+        saving === null ? "" : fillTemplate(section.dataset.saveTemplate ?? "", { percent: String(saving) });
+    }
+  }
+
+  document.querySelectorAll<HTMLElement>("[data-pricing]").forEach((section) => {
+    const grid = section.querySelector<HTMLElement>("[data-plan-grid]");
+    const status = section.querySelector<HTMLElement>("[data-billing-status]");
+    if (!grid) return;
+
+    enableTierPickers(grid);
+
+    grid.addEventListener("change", (event) => {
+      const input = event.target;
+      if (!(input instanceof HTMLInputElement) || !input.matches("[data-tier-input]")) return;
+      const card = input.closest("[data-plan-card]");
+      if (card) showTier(card, input.value);
+    });
+
+    section.querySelectorAll<HTMLInputElement>("[data-billing-input]").forEach((input) => {
+      input.addEventListener("change", () => {
+        if (!status) return;
+        const { periodTemplate = "", periodMonthly = "", periodAnnual = "" } = section.dataset;
+        status.textContent = fillTemplate(periodTemplate, {
+          period: input.value === "annual" ? periodAnnual : periodMonthly,
+        });
+      });
+    });
+
+    void refreshPlans(section, grid);
   });
 </script>
 
@@ -305,7 +319,7 @@ const structuredData = {
     }
 
     /* Growth (popular) spans full row on tablet, centered */
-    .pricing-grid__item--growth {
+    .pricing-grid__item--highlighted {
       grid-column: 1 / -1;
       max-width: 28rem;
       justify-self: center;
@@ -321,7 +335,7 @@ const structuredData = {
       padding-block-start: var(--space-5);
     }
 
-    .pricing-grid__item--growth {
+    .pricing-grid__item--highlighted {
       grid-column: auto;
       max-width: none;
     }
@@ -575,6 +589,117 @@ const structuredData = {
 
   [data-theme="dark"] .pricing-check-icon {
     color: var(--color-primary-light);
+  }
+
+  .pricing-cross-icon {
+    color: var(--color-gray-400);
+    margin-top: 0.125rem;
+  }
+
+  [data-theme="dark"] .pricing-cross-icon {
+    color: var(--color-gray-500);
+  }
+
+  .pricing-card__feature--off {
+    color: var(--color-gray-500);
+  }
+
+  [data-theme="dark"] .pricing-card__feature--off {
+    color: var(--color-gray-500);
+  }
+
+  .pricing-price__shipments {
+    color: var(--color-primary);
+  }
+
+  [data-theme="dark"] .pricing-price__shipments {
+    color: var(--color-primary-light);
+  }
+
+  .pricing-tiers {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-inline-size: 0;
+  }
+
+  .pricing-tiers[hidden],
+  .pricing-tier[hidden] {
+    display: none;
+  }
+
+  .pricing-tiers__legend {
+    padding: 0;
+    margin-block-end: var(--space-2);
+    color: var(--color-gray-500);
+  }
+
+  [data-theme="dark"] .pricing-tiers__legend {
+    color: var(--color-gray-400);
+  }
+
+  .pricing-tiers__options {
+    display: inline-flex;
+    gap: var(--space-1);
+    padding: 0.25rem;
+    border: 1px solid var(--border-primary);
+    border-radius: var(--radius-full);
+    background: var(--color-gray-100);
+    width: fit-content;
+  }
+
+  [data-theme="dark"] .pricing-tiers__options {
+    background: var(--bg-primary);
+  }
+
+  .pricing-tiers__option {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 4.5rem;
+    min-height: 2.25rem;
+    padding: 0.375rem 0.875rem;
+    border-radius: var(--radius-full);
+    color: var(--color-gray-600);
+    font-size: 0.875rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+    transition:
+      background-color var(--transition-base),
+      color var(--transition-base),
+      box-shadow var(--transition-base);
+  }
+
+  [data-theme="dark"] .pricing-tiers__option {
+    color: var(--color-gray-300);
+  }
+
+  .pricing-tiers__option:hover:not(:has(:checked)) {
+    color: var(--color-gray-900);
+  }
+
+  [data-theme="dark"] .pricing-tiers__option:hover:not(:has(:checked)) {
+    color: var(--color-gray-50);
+  }
+
+  .pricing-tiers__option:has(:checked) {
+    background: var(--bg-primary);
+    color: var(--color-primary);
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.12);
+  }
+
+  [data-theme="dark"] .pricing-tiers__option:has(:checked) {
+    background: var(--bg-secondary);
+    color: var(--color-primary-light);
+  }
+
+  .pricing-tiers__option:has(:focus-visible) {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
   }
 
   .pricing-card__footer .btn {
