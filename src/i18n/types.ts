@@ -48,6 +48,7 @@ export interface Translations {
     trustListLabel: string;
     trustBadges: readonly string[];
     worksWithLabel: string;
+    worksWith: readonly string[];
     dashboardAlt: string;
     floatingIcons: readonly {
       emoji: string;
@@ -142,7 +143,7 @@ export interface Translations {
     }[];
     couriers: readonly {
       id: string;
-      icon: "bosta" | "arco" | "turbo" | "mylerz" | "wingezz" | "wavex" | "aman";
+      icon: "bosta" | "mylerz" | "turbo";
       name: string;
       description: string;
     }[];

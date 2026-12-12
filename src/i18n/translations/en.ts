@@ -50,6 +50,7 @@ const en: Translations = {
       "Upgrade when you're ready",
     ],
     worksWithLabel: "Works with",
+    worksWith: ["Shopify", "WooCommerce", "Bosta", "ARCO", "Turbo", "Mylerz", "Wingezz", "Wavex", "Aman"],
     dashboardAlt: "Rawafid dashboard preview for shipment and returns management",
     floatingIcons: [
       { emoji: "📦", position: "top-start" },
@@ -365,12 +366,8 @@ const en: Translations = {
     ],
     couriers: [
       { id: "bosta", icon: "bosta", name: "Bosta", description: "Shipments, returns & tracking" },
-      { id: "arco", icon: "arco", name: "ARCO", description: "Shipment creation & delivery tracking" },
-      { id: "turbo", icon: "turbo", name: "Turbo", description: "Shipment creation & delivery tracking" },
       { id: "mylerz", icon: "mylerz", name: "Mylerz", description: "Shipment creation & delivery tracking" },
-      { id: "wingezz", icon: "wingezz", name: "Wingezz", description: "Shipment creation & delivery tracking" },
-      { id: "wavex", icon: "wavex", name: "Wavex", description: "Shipment creation & delivery tracking" },
-      { id: "aman", icon: "aman", name: "Aman", description: "Shipment creation & delivery tracking" },
+      { id: "turbo", icon: "turbo", name: "Turbo", description: "Shipment creation & delivery tracking" },
     ],
     hubLabel: "Rawafid",
     hubTagline: "Every order and shipment in one place",

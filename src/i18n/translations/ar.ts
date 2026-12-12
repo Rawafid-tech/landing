@@ -50,6 +50,7 @@ const ar: Translations = {
       "رقّي باقتك وقت ما تحب",
     ],
     worksWithLabel: "متكامل مع",
+    worksWith: ["Shopify", "WooCommerce", "Bosta", "ARCO", "Turbo", "Mylerz", "Wingezz", "Wavex", "Aman"],
     dashboardAlt: "معاينة لوحة تحكم روافد لإدارة الشحنات والمرتجعات",
     floatingIcons: [
       { emoji: "📦", position: "top-start" },
@@ -365,12 +366,8 @@ const ar: Translations = {
     ],
     couriers: [
       { id: "bosta", icon: "bosta", name: "Bosta", description: "إنشاء الشحنات والمرتجعات والتتبع" },
-      { id: "arco", icon: "arco", name: "ARCO", description: "إنشاء الشحنات وتتبع التوصيل" },
-      { id: "turbo", icon: "turbo", name: "Turbo", description: "إنشاء الشحنات وتتبع التوصيل" },
       { id: "mylerz", icon: "mylerz", name: "Mylerz", description: "إنشاء الشحنات وتتبع التوصيل" },
-      { id: "wingezz", icon: "wingezz", name: "Wingezz", description: "إنشاء الشحنات وتتبع التوصيل" },
-      { id: "wavex", icon: "wavex", name: "Wavex", description: "إنشاء الشحنات وتتبع التوصيل" },
-      { id: "aman", icon: "aman", name: "Aman", description: "إنشاء الشحنات وتتبع التوصيل" },
+      { id: "turbo", icon: "turbo", name: "Turbo", description: "إنشاء الشحنات وتتبع التوصيل" },
     ],
     hubLabel: "روافد",
     hubTagline: "كل أوردراتك وشحناتك في مكان واحد",
