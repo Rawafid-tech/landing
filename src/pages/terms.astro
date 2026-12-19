@@ -1,0 +1,20 @@
+---
+import Footer from "../components/Footer.astro";
+import LegalDocument from "../components/LegalDocument.astro";
+import Navbar from "../components/Navbar.astro";
+import { CONTACT } from "../config/site";
+import { getTerms } from "../data/terms";
+import Layout from "../layouts/Layout.astro";
+
+const terms = getTerms("ar");
+---
+
+<Layout locale="ar" page="terms" title={`${terms.title} — روافد`} description={terms.description}>
+  <Navbar locale="ar" page="terms" />
+
+  <main id="main-content" tabindex="-1">
+    <LegalDocument locale="ar" document={terms} email={CONTACT.email} />
+  </main>
+
+  <Footer locale="ar" page="terms" />
+</Layout>

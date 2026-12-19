@@ -12,7 +12,7 @@ export const SIGNUP_URL = `${APP_URL}/register`;
 export const LOGIN_URL = `${APP_URL}/login`;
 
 export const CONTACT = {
-  email: "hossamyehya477@gmail.com",
+  email: "rawafid.ere@gmail.com",
   /** Display format, e.g. "+20 100 123 4567". */
   phone: "+201206001955",
   /** Any format, e.g. "+20 100 123 4567"; normalized to digits for wa.me links. */
@@ -23,14 +23,12 @@ export const CONTACT = {
   privacyEmail: "rawafid.ere@gmail.com",
 } as const;
 
-export const SOCIAL_LINKS: Partial<Record<"linkedin" | "facebook" | "x" | "instagram", string>> = {
-  // linkedin: "https://www.linkedin.com/company/…",
+export const SOCIAL_LINKS: Partial<Record<"linkedin" | "facebook" | "x" | "instagram" | "tiktok", string>> = {
+  facebook: "https://www.facebook.com/",
+  instagram: "https://www.instagram.com/",
+  tiktok: "https://www.tiktok.com/",
+  linkedin: "https://www.linkedin.com/",
 };
-
-/** The privacy policy is a page of this site (/privacy/, /en/privacy/), so only terms is configurable. */
-export const LEGAL_LINKS = {
-  terms: "",
-} as const;
 
 /** WhatsApp number as wa.me expects it: digits only, no "+". */
 export const WHATSAPP_DIGITS = CONTACT.whatsapp.replace(/\D/g, "");

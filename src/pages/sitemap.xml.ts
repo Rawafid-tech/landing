@@ -3,7 +3,7 @@ import { getPagePath, localeConfig, locales, type Locale } from "../i18n";
 import { SITE_URL } from "../config/site";
 
 /** Pages that exist in every language: "" is the home page. */
-const PAGES = ["", "privacy"];
+const PAGES = ["", "privacy", "terms"];
 
 // Each page exists in both locales, so every <url> lists every language alternate of that page.
 export const GET: APIRoute = ({ site }) => {

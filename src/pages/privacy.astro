@@ -1,7 +1,8 @@
 ---
 import Footer from "../components/Footer.astro";
+import LegalDocument from "../components/LegalDocument.astro";
 import Navbar from "../components/Navbar.astro";
-import PrivacyPolicy from "../components/PrivacyPolicy.astro";
+import { CONTACT } from "../config/site";
 import { getPrivacyPolicy } from "../data/privacy-policy";
 import Layout from "../layouts/Layout.astro";
 
@@ -12,7 +13,7 @@ const policy = getPrivacyPolicy("ar");
   <Navbar locale="ar" page="privacy" />
 
   <main id="main-content" tabindex="-1">
-    <PrivacyPolicy locale="ar" />
+    <LegalDocument locale="ar" document={policy} email={CONTACT.privacyEmail} />
   </main>
 
   <Footer locale="ar" page="privacy" />
