@@ -89,6 +89,7 @@ const primaryFont = locale === "ar" ? cairoArabicFont : interLatinFont;
     <meta name="twitter:description" content={pageDescription} />
     <meta name="twitter:image" content={ogImageUrl} />
     <meta name="twitter:image:alt" content={t.meta.ogImageAlt} />
+    {import.meta.env.PROD && <script is:inline defer src="/_vercel/insights/script.js"></script>}
   </head>
 
   <body>

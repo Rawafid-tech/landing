@@ -531,6 +531,7 @@ const ar: Translations = {
         facebook: "Facebook",
         x: "X (Twitter)",
         instagram: "Instagram",
+        tiktok: "TikTok",
       },
     },
     legal: {

@@ -216,7 +216,7 @@ export interface Translations {
     };
     social: {
       ariaLabel: string;
-      labels: Record<"linkedin" | "facebook" | "x" | "instagram", string>;
+      labels: Record<"linkedin" | "facebook" | "x" | "instagram" | "tiktok", string>;
     };
     legal: {
       navAriaLabel: string;

@@ -1,14 +1,14 @@
 ---
-import { CONTACT } from "../config/site";
-import { getPrivacyPolicy } from "../data/privacy-policy";
+import type { LegalDocument } from "../data/legal-document";
 import type { Locale } from "../i18n";
 
 interface Props {
   locale: Locale;
+  document: LegalDocument;
+  email: string;
 }
 
-const { locale } = Astro.props;
-const policy = getPrivacyPolicy(locale);
+const { locale, document: policy, email } = Astro.props;
 const updatedText = new Intl.DateTimeFormat(locale === "ar" ? "ar-EG-u-nu-latn" : "en-GB", {
   day: "numeric",
   month: "long",
@@ -58,8 +58,8 @@ const withEmail = (text: string) => text.split("{email}");
                   {withEmail(block.text).map((part, index) => (
                     <>
                       {index > 0 && (
-                        <a href={`mailto:${CONTACT.privacyEmail}`} class="policy__link" dir="ltr">
-                          {CONTACT.privacyEmail}
+                        <a href={`mailto:${email}`} class="policy__link" dir="ltr">
+                          {email}
                         </a>
                       )}
                       {part}

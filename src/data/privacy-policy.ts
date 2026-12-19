@@ -1,35 +1,14 @@
 import type { Locale } from "../i18n";
+import { p, ul, type LegalDocument } from "./legal-document";
 
 /**
  * Privacy policy text. Facts here describe how Rawafid and the Rawafid Shipping app for Shopify
  * actually handle data; update them together with the product. `{email}` becomes a mailto link.
  */
 
-export type PolicyBlock = { type: "p"; text: string } | { type: "ul"; items: string[] };
+export const PRIVACY_UPDATED = "2026-12-19";
 
-export interface PolicySection {
-  id: string;
-  title: string;
-  blocks: PolicyBlock[];
-}
-
-export interface PrivacyPolicy {
-  title: string;
-  description: string;
-  updatedLabel: string;
-  /** ISO date of the last change. */
-  updated: string;
-  intro: string[];
-  tocTitle: string;
-  sections: PolicySection[];
-}
-
-const p = (text: string): PolicyBlock => ({ type: "p", text });
-const ul = (...items: string[]): PolicyBlock => ({ type: "ul", items });
-
-export const PRIVACY_UPDATED = "2026-12-04";
-
-const en: PrivacyPolicy = {
+const en: LegalDocument = {
   title: "Privacy Policy",
   description:
     "How Rawafid handles personal data in its dashboard, its public tracking page and the Rawafid Shipping app for Shopify.",
@@ -61,7 +40,7 @@ const en: PrivacyPolicy = {
         ul(
           "Account details: name, email address, phone number and password, the company name, and the team members you invite with their roles.",
           "Store and shipping settings: pickup addresses, shipping boxes, prices, and the shipping companies you connect, including the account details or keys you give us for them.",
-          "Wallet and payments: wallet balance, top-ups, cash-on-delivery settlements and other transactions. Card payments go through our payment providers (Paymob and Kashier) on their own pages; we don’t receive or store full card numbers.",
+          "Wallet and payments: wallet balance, top-ups, subscription payments and other transactions. Card payments go through our payment provider (Kashier) on its own page; we don’t receive or store full card numbers.",
           "Messages you send us for support.",
         ),
         p(
@@ -75,7 +54,8 @@ const en: PrivacyPolicy = {
         p("When you use our websites:"),
         ul(
           "Technical data such as IP address, browser and device type, and request logs, which we use to run and secure the service.",
-          "Data your browser keeps for us (local storage) to keep you signed in and remember your language and theme. We don’t use advertising cookies or third-party analytics trackers.",
+          "Data your browser keeps for us (local storage) to keep you signed in and remember your language and theme.",
+          "Visit counts on our website from Vercel Web Analytics, run by our website host. It doesn’t use cookies or identify you. We don’t use advertising cookies or other analytics trackers.",
         ),
       ],
     },
@@ -85,7 +65,7 @@ const en: PrivacyPolicy = {
       blocks: [
         ul(
           "To create orders, and to book, label, track, return and exchange shipments with the shipping companies you choose.",
-          "To run your wallet, collect and settle cash-on-delivery amounts, and process payments.",
+          "To run your wallet, process payments, and show the cash-on-delivery amounts and statuses that shipping companies report.",
           "To show shipment progress in the dashboard and on the public tracking page, and to send you notifications.",
           "To give support, keep accounts secure, and prevent fraud and misuse.",
           "To improve Rawafid, using aggregated data that doesn’t identify anyone.",
@@ -139,7 +119,7 @@ const en: PrivacyPolicy = {
         ul(
           "Shipping companies the merchant chooses: the customer’s name, phone number, address and the order details they need to deliver, return or exchange the shipment.",
           "Shopify, for stores that use our Shopify app: the fulfillment, tracking and tag updates described above.",
-          "Payment providers (Paymob and Kashier), to process wallet top-ups and payments.",
+          "Our payment provider (Kashier), to process wallet top-ups and payments.",
           "Service providers that host and run Rawafid for us: servers, databases, website hosting and email delivery. They may use the data only to provide their service to us.",
           "Authorities, when the law requires it, or to protect the rights and safety of our users or of Rawafid.",
           "A buyer or successor, if Rawafid’s business is sold or merged. This policy keeps applying to the data.",
@@ -217,7 +197,7 @@ const en: PrivacyPolicy = {
   ],
 };
 
-const ar: PrivacyPolicy = {
+const ar: LegalDocument = {
   title: "سياسة الخصوصية",
   description:
     "كيف تتعامل روافد مع البيانات الشخصية في لوحة التحكم وصفحة تتبّع الشحنات وتطبيق Rawafid Shipping على شوبيفاي.",
@@ -249,7 +229,7 @@ const ar: PrivacyPolicy = {
         ul(
           "بيانات الحساب: الاسم والبريد الإلكتروني ورقم الهاتف وكلمة المرور، واسم الشركة، وأعضاء الفريق الذين تدعوهم وصلاحياتهم.",
           "إعدادات المتجر والشحن: عناوين الاستلام، وصناديق الشحن، والأسعار، وشركات الشحن التي تربطها، بما في ذلك بيانات الحساب أو المفاتيح التي تعطيها لنا لهذه الشركات.",
-          "المحفظة والمدفوعات: رصيد المحفظة، وعمليات الشحن، وتسويات مبالغ التحصيل عند الاستلام، وباقي المعاملات. تتم المدفوعات بالبطاقة عبر مزوّدي الدفع لدينا (Paymob وKashier) على صفحاتهم الخاصة، ولا نستلم أرقام البطاقات كاملة ولا نخزّنها.",
+          "المحفظة والمدفوعات: رصيد المحفظة، وعمليات شحنها، ومدفوعات الاشتراك، وباقي المعاملات. تتم المدفوعات بالبطاقة عبر مزوّد الدفع لدينا (Kashier) على صفحته الخاصة، ولا نستلم أرقام البطاقات كاملة ولا نخزّنها.",
           "الرسائل التي ترسلها لنا لطلب الدعم.",
         ),
         p("عن عملاء التجّار، ونحصل عليها من التاجر أو من متجره أو من منصة مرتبطة مثل شوبيفاي:"),
@@ -261,7 +241,8 @@ const ar: PrivacyPolicy = {
         p("عند استخدامك لمواقعنا:"),
         ul(
           "بيانات تقنية مثل عنوان IP ونوع المتصفح والجهاز وسجلات الطلبات، ونستخدمها لتشغيل الخدمة وتأمينها.",
-          "بيانات يحفظها متصفحك لنا (التخزين المحلي) لإبقائك مسجّلًا للدخول وتذكّر لغتك والمظهر الذي اخترته. لا نستخدم ملفات تعريف ارتباط إعلانية ولا أدوات تحليلات تابعة لجهات خارجية.",
+          "بيانات يحفظها متصفحك لنا (التخزين المحلي) لإبقائك مسجّلًا للدخول وتذكّر لغتك والمظهر الذي اخترته.",
+          "إحصاءات عدد الزيارات لموقعنا عبر Vercel Web Analytics، التي يشغّلها مستضيف موقعنا، دون ملفات تعريف ارتباط ودون تحديد هويتك. ولا نستخدم ملفات تعريف ارتباط إعلانية ولا أدوات تحليلات أخرى.",
         ),
       ],
     },
@@ -271,7 +252,7 @@ const ar: PrivacyPolicy = {
       blocks: [
         ul(
           "لإنشاء الطلبات، وحجز الشحنات وطباعة بوالصها وتتبّعها وإرجاعها واستبدالها مع شركات الشحن التي تختارها.",
-          "لتشغيل محفظتك، وتحصيل مبالغ الدفع عند الاستلام وتسويتها، ومعالجة المدفوعات.",
+          "لتشغيل محفظتك، ومعالجة المدفوعات، وعرض مبالغ الدفع عند الاستلام وحالاتها كما تبلغنا بها شركات الشحن.",
           "لعرض تقدّم الشحنات في لوحة التحكم وعلى صفحة التتبّع العامة، وإرسال الإشعارات لك.",
           "لتقديم الدعم، وتأمين الحسابات، ومنع الاحتيال وسوء الاستخدام.",
           "لتحسين روافد باستخدام بيانات إجمالية لا تحدد هوية أي شخص.",
@@ -325,7 +306,7 @@ const ar: PrivacyPolicy = {
         ul(
           "شركات الشحن التي يختارها التاجر: اسم العميل ورقم هاتفه وعنوانه وتفاصيل الطلب التي تحتاجها لتوصيل الشحنة أو إرجاعها أو استبدالها.",
           "شوبيفاي، للمتاجر التي تستخدم تطبيقنا: تحديثات التنفيذ والتتبع والوسوم الموضّحة أعلاه.",
-          "مزوّدو الدفع (Paymob وKashier)، لمعالجة شحن المحفظة والمدفوعات.",
+          "مزوّد الدفع لدينا (Kashier)، لمعالجة شحن المحفظة والمدفوعات.",
           "مزوّدو الخدمات الذين يستضيفون روافد ويشغّلونها لصالحنا: الخوادم، وقواعد البيانات، واستضافة المواقع، وإرسال البريد الإلكتروني. ولا يحق لهم استخدام البيانات إلا لتقديم خدمتهم لنا.",
           "الجهات الرسمية، عندما يفرض القانون ذلك، أو لحماية حقوق مستخدمينا أو روافد وسلامتهم.",
           "مشترٍ أو خلفٌ قانوني، إذا بيع نشاط روافد أو اندمج مع غيره، وتظل هذه السياسة سارية على البيانات.",
@@ -401,8 +382,8 @@ const ar: PrivacyPolicy = {
   ],
 };
 
-const policies: Record<Locale, PrivacyPolicy> = { ar, en };
+const policies: Record<Locale, LegalDocument> = { ar, en };
 
-export function getPrivacyPolicy(locale: Locale): PrivacyPolicy {
+export function getPrivacyPolicy(locale: Locale): LegalDocument {
   return policies[locale];
 }
