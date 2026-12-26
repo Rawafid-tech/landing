@@ -1,8 +1,11 @@
 ---
-import "@fontsource-variable/cairo/wght.css";
-import "@fontsource-variable/inter/wght.css";
-import cairoArabicFont from "@fontsource-variable/cairo/files/cairo-arabic-wght-normal.woff2?url";
-import interLatinFont from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
+import "@fontsource/ibm-plex-sans-arabic/400.css";
+import "@fontsource/ibm-plex-sans-arabic/500.css";
+import "@fontsource/ibm-plex-sans-arabic/600.css";
+import "@fontsource/ibm-plex-sans-arabic/700.css";
+import "@fontsource-variable/manrope/index.css";
+import plexArabicFont from "@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-400-normal.woff2?url";
+import manropeLatinFont from "@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url";
 import ThemeScript from "../components/ThemeScript.astro";
 import LocaleScript from "../components/LocaleScript.astro";
 import RevealScript from "../components/RevealScript.astro";
@@ -41,7 +44,7 @@ const pageTitle = title ?? t.meta.title;
 const pageDescription = description ?? t.meta.description;
 const ogLocales = { ar: "ar_EG", en: "en_US" } as const;
 // Preload only the font subset the page's main script needs.
-const primaryFont = locale === "ar" ? cairoArabicFont : interLatinFont;
+const primaryFont = locale === "ar" ? plexArabicFont : manropeLatinFont;
 ---
 
 <html lang={htmlLang} dir={dir}>
