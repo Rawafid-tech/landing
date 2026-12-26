@@ -19,7 +19,7 @@ const en: Translations = {
     links: {
       features: "Features",
       howItWorks: "How it works",
-      integrations: "Integrations",
+      integrations: "Connections",
       pricing: "Pricing",
       faq: "FAQ",
     },
@@ -50,7 +50,7 @@ const en: Translations = {
       "Upgrade when you're ready",
     ],
     worksWithLabel: "Works with",
-    worksWith: ["Shopify", "WooCommerce", "Bosta", "ARCO", "Turbo", "Mylerz", "Wingezz", "Wavex", "Aman"],
+    worksWith: ["Shopify", "WooCommerce", "Bosta", "ARCO", "Turbo", "Mylerz", "J&T", "Speedaf", "Aman", "Wingezz"],
     dashboardAlt: "Rawafid dashboard preview for shipment and returns management",
     floatingIcons: [
       { emoji: "📦", position: "top-start" },
@@ -340,7 +340,7 @@ const en: Translations = {
     cta: "Start for free",
   },
   integrationsSection: {
-    eyebrow: "Integrations",
+    eyebrow: "Connections",
     headline: "Connect all your tools",
     subheadline:
       "Ready-made integrations with e-commerce platforms and couriers — with more added regularly",
@@ -458,7 +458,7 @@ const en: Translations = {
         id: "supported-couriers",
         question: "Which shipping carriers are supported?",
         answer:
-          "We currently support Bosta, ARCO, Turbo, Mylerz, Wingezz, Wavex, and Aman, and we add new carriers based on merchant demand — contact us if you need a specific partner.",
+          "We currently support Bosta, ARCO, Turbo, Mylerz, J&T, Speedaf, Aman, Wingezz, and 25+ more carriers, and we add new ones based on merchant demand — contact us if you need a specific partner.",
       },
       {
         id: "shopify-connect",
@@ -470,7 +470,7 @@ const en: Translations = {
         id: "woocommerce-connect",
         question: "How do I connect my WooCommerce store?",
         answer:
-          "Download the Rawafid plugin from the Integrations page in your dashboard, install it on WordPress, then click Connect and sign in with your Rawafid account. Orders arrive automatically, and tracking numbers show on your WooCommerce orders.",
+          "Download the Rawafid plugin from the Store connections page in your dashboard, install it on WordPress, then click Connect and sign in with your Rawafid account. Orders arrive automatically, and tracking numbers show on your WooCommerce orders.",
       },
       {
         id: "returns-system",
