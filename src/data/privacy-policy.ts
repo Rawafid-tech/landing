@@ -6,7 +6,7 @@ import { p, ul, type LegalDocument } from "./legal-document";
  * actually handle data; update them together with the product. `{email}` becomes a mailto link.
  */
 
-export const PRIVACY_UPDATED = "2026-12-19";
+export const PRIVACY_UPDATED = "2026-12-26";
 
 const en: LegalDocument = {
   title: "Privacy Policy",
@@ -98,7 +98,7 @@ const en: LegalDocument = {
         p("When Shopify sends a privacy request:"),
         ul(
           "Customer data request: we tell the store what we hold about that customer.",
-          "Customer erasure: the app deletes its log and shipping messages for that customer’s orders. To also erase the customer’s details from Rawafid’s order and shipment records, the store can write to us (see “Your choices and rights”).",
+          "Customer erasure: the app deletes its log and shipping messages for that customer’s orders, and asks Rawafid to erase their name, phone numbers, email and address from finished orders and shipments. For orders that aren’t finished yet, the details are erased once they finish.",
           "Store erasure, which Shopify sends 48 hours after the app is uninstalled: the app deletes everything it holds for that store. When the app is uninstalled, it also disconnects the store from Rawafid and cancels the store’s key.",
         ),
       ],
@@ -285,7 +285,7 @@ const ar: LegalDocument = {
         p("عندما يرسل شوبيفاي طلبًا متعلقًا بالخصوصية:"),
         ul(
           "طلب بيانات عميل: نُبلغ المتجر بما نحتفظ به عن هذا العميل.",
-          "طلب حذف بيانات عميل: يحذف التطبيق سجلّه ورسائل الشحن الخاصة بطلبات هذا العميل. ولحذف بيانات العميل أيضًا من سجلات الطلبات والشحنات في روافد، يمكن للمتجر مراسلتنا (راجع «خياراتك وحقوقك»).",
+          "طلب حذف بيانات عميل: يحذف التطبيق سجلّه ورسائل الشحن الخاصة بطلبات هذا العميل، ويطلب من روافد حذف اسمه وأرقام هواتفه وبريده وعنوانه من الطلبات والشحنات المنتهية. أما الطلبات التي لم تنتهِ بعد، فتُحذف بياناتها بعد انتهائها.",
           "طلب حذف بيانات متجر، ويرسله شوبيفاي بعد 48 ساعة من إلغاء تثبيت التطبيق: يحذف التطبيق كل ما يحتفظ به لهذا المتجر. وعند إلغاء التثبيت، يفصل التطبيق المتجر عن روافد ويلغي مفتاحه أيضًا.",
         ),
       ],
