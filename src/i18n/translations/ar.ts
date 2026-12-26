@@ -19,7 +19,7 @@ const ar: Translations = {
     links: {
       features: "الميزات",
       howItWorks: "كيف يعمل",
-      integrations: "التكاملات",
+      integrations: "الربط",
       pricing: "الأسعار",
       faq: "الأسئلة",
     },
@@ -50,7 +50,7 @@ const ar: Translations = {
       "رقّي باقتك وقت ما تحب",
     ],
     worksWithLabel: "متكامل مع",
-    worksWith: ["Shopify", "WooCommerce", "Bosta", "ARCO", "Turbo", "Mylerz", "Wingezz", "Wavex", "Aman"],
+    worksWith: ["Shopify", "WooCommerce", "Bosta", "ARCO", "Turbo", "Mylerz", "J&T", "Speedaf", "Aman", "Wingezz"],
     dashboardAlt: "معاينة لوحة تحكم روافد لإدارة الشحنات والمرتجعات",
     floatingIcons: [
       { emoji: "📦", position: "top-start" },
@@ -340,7 +340,7 @@ const ar: Translations = {
     cta: "ابدأ مجاناً",
   },
   integrationsSection: {
-    eyebrow: "التكاملات",
+    eyebrow: "الربط",
     headline: "اربط كل أدواتك",
     subheadline:
       "تكاملات جاهزة مع منصات التجارة الإلكترونية وشركات الشحن — وبنضيف تكاملات جديدة باستمرار",
@@ -458,7 +458,7 @@ const ar: Translations = {
         id: "supported-couriers",
         question: "إيه شركات الشحن المدعومة؟",
         answer:
-          "حالياً بندعم Bosta و ARCO و Turbo و Mylerz و Wingezz و Wavex و Aman، وبنضيف شركات جديدة حسب طلبات التجار — لو محتاج شركة معينة، تواصل معانا.",
+          "حالياً بندعم Bosta و ARCO و Turbo و Mylerz و J&T و Speedaf و Aman و Wingezz وأكتر من 25 شركة تانية، وبنضيف شركات جديدة حسب طلبات التجار — لو محتاج شركة معينة، تواصل معانا.",
       },
       {
         id: "shopify-connect",
@@ -470,7 +470,7 @@ const ar: Translations = {
         id: "woocommerce-connect",
         question: "إزاي أربط متجر WooCommerce؟",
         answer:
-          "نزّل Plugin روافد من صفحة التكاملات في لوحة التحكم وسطّبه على WordPress، وبعدين دوس «ربط» وسجّل دخول بحساب روافد. الأوردرات هتوصل تلقائياً، ورقم التتبع هيظهر على الأوردر في WooCommerce.",
+          "نزّل Plugin روافد من صفحة «ربط المتاجر» في لوحة التحكم وسطّبه على WordPress، وبعدين دوس «ربط» وسجّل دخول بحساب روافد. الأوردرات هتوصل تلقائياً، ورقم التتبع هيظهر على الأوردر في WooCommerce.",
       },
       {
         id: "returns-system",
